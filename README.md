@@ -62,6 +62,29 @@ doi:[10.1109/WSC57314.2022.10015389](https://doi.org/10.1109/WSC57314.2022.10015
 - **Parameters.** No parameter is calibrated: every value has an audited source (author, year, page) or is
   declared an assumption (`param_audit/`).
 
+## Example outputs
+
+Examples of what the model produces, all from one run of the headline scenario. Site data: Nurnet's data.
+
+<table>
+<tr>
+<td width="50%"><img src="images/help_network.png" alt="Map of Sardinia with light lines joining communities that helped each other in one model run; nuraghi as small dots on the island's relief"></td>
+<td width="50%"><img src="images/build_span.png" alt="Map of Sardinia with each nuraghe coloured from shorter to longer build span in one model run, on the island's relief"></td>
+</tr>
+<tr>
+<td><b>Help network.</b> Each line joins two communities that helped each other during the run; dots are nuraghi.</td>
+<td><b>Build span.</b> Time from the start to the finish of each nuraghe, coloured from shorter to longer (relative scale).</td>
+</tr>
+</table>
+
+<img src="images/nuraghe_3d.png" alt="Rendered aerial view of a four-lobed nuraghe with its village of round huts">
+
+Illustrative 3D reconstruction of a four-lobed nuraghe (3D model: Nurnet); construction pace from the model.
+
+[<img src="images/demo_video_thumb.png" alt="Still from the demo video: the four-lobed nuraghe under construction" width="640">](images/demo_clean.mp4)
+
+**Demo video** ([MP4](images/demo_clean.mp4), no sound): the help network forming across the island, a zoom to one site, the construction of its nuraghe and a flyover of the finished monument.
+
 ## Workflow
 
 ```mermaid
