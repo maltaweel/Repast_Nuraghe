@@ -64,16 +64,16 @@ doi:[10.1109/WSC57314.2022.10015389](https://doi.org/10.1109/WSC57314.2022.10015
 
 ## Example outputs
 
-Examples of what the model produces, all from one run of the headline scenario. Site data: Nurnet's data.
+Examples of what the model produces, from the headline scenario. Site data: Nurnet's data.
 
 <table>
 <tr>
-<td width="50%"><img src="images/help_network.png" alt="Map of Sardinia with light lines joining communities that helped each other in one model run; nuraghi as small dots on the island's relief"></td>
+<td width="50%"><img src="images/help_network_cover.png" alt="Dark map of Sardinia: glowing blue lines join communities that helped each other across the runs of the headline scenario; dots are nuraghi, gold for net lenders of help, red for net receivers"></td>
 <td width="50%"><img src="images/build_span.png" alt="Map of Sardinia with each nuraghe coloured from shorter to longer build span in one model run, on the island's relief"></td>
 </tr>
 <tr>
-<td><b>Help network.</b> Each line joins two communities that helped each other during the run; dots are nuraghi.</td>
-<td><b>Build span.</b> Time from the start to the finish of each nuraghe, coloured from shorter to longer (relative scale).</td>
+<td><b>Help network</b> (all runs). Blue lines join communities that helped each other; brighter means more help. Dots are nuraghi, sized by help given: gold gave more than they received, red received more.</td>
+<td><b>Build span</b> (one run). Time from the start to the finish of each nuraghe, coloured from shorter to longer (relative scale).</td>
 </tr>
 </table>
 
