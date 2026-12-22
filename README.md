@@ -183,6 +183,18 @@ into the tables above (it recomputes the indices with SALib 1.6.0 and checks the
 The A5 grid runs from `code/` (`outputs/sensitivity/a5_alliance/README.md`); `notebooks/06_sensitivity.ipynb` runs
 every design at demo size.
 
+## Reproducing the paper (revision)
+
+[`reproducibility/README.md`](reproducibility/README.md) maps every table and figure of the article to the script
+that produces it and to the model output files it reads (also Appendix S1, Table 9), and defines what this release
+fixes: the model code (`code/`, unchanged since commit `440e66d`, the version submitted; `CODE_SHA256SUMS`), the
+configurations and queue of the reported runs, and the runs added in the revision (season-length check runs and extra
+seeds: `reproducibility/revision/queue_revision.tsv`, run with `code/run_queue.sh`, and their post-processing scripts).
+The docking package (the final specification: the specification as sent with addenda a-k and the numbered instruction
+log) and the output files named there are not in this repository; they go into the archived results package, and
+`reproducibility/docking_package_SHA256SUMS` lists the SHA-256 of every file of the docking package.
+Release tags: `submitted-2026-11` (the version submitted) and `revision-1` (the revised version).
+
 ## Repository layout
 
 ```
@@ -205,6 +217,7 @@ tools_extra/     build_slope.py, build_dem.py, build_lithology.py, build_rivers.
 outputs/         everything a run writes (NOT committed, except sensitivity/ (the sensitivity results) and reference/ and
                  summary/ for the audit)
 ODD/             ODD protocol of the model (ODD.md, ODD.pdf)
+reproducibility/ results-to-files mapping of the article, revision runs and their scripts (Reproducing the paper)
 CODE_SHA256SUMS  SHA-256 of every file of code/ (`cd code && sha256sum -c ../CODE_SHA256SUMS`)
 ```
 
