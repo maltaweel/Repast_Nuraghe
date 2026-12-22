@@ -1,5 +1,7 @@
 # Nuraghe construction: an agentic agent-based model
 
+**Demo video:** [watch the MP4](images/demo_clean.mp4) (no sound): the help network forming across the island, a zoom to one site, the construction of its nuraghe and a flyover of the finished monument (3D model: Nurnet). More in [Example outputs](#example-outputs).
+
 **Background.** This model is an implementation of the agentic agent-based modelling framework proposed by Altaweel and Forte (2026).
 
 Reference: Altaweel, M. and Forte, M. (2026). Archeological theory and AI: the potential past through agentic systems. AI & Society. https://doi.org/10.1007/s00146-026-03287-0
