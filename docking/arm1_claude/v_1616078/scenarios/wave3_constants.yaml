@@ -1,0 +1,48 @@
+# Constants of the wave-3 mechanisms (D049), transcribed from data/inputs/runs/SCENARIOS.md sections 8-18.
+# They are not in parameters_headline.yaml. model/params.py merges a section into the resolved parameters only
+# when a scenario uses it (w3const: any switch.* key or stages.lift_override; ramp: switch.lift_ramp,
+# stages.lift_override=ramp or any ramp.* key), so the headline's resolved parameters and signature are unchanged.
+# Row overrides (e.g. ramp.earth_density_kg_m3=1500) are applied on top of these defaults.
+# OP085 ADD-2: the 100 m floors of 14.7 (basket carry), 14.11 (contrast haul), 14.12 (whole cart trips) and 16.1 (walked
+# blocks) are the minimum haul, transport.min_haul_flatm (no constant here).
+
+w3const:
+  vault_dress_ph_m3: 59.5          # 14.1 Boswinkel 2021: 120-121, Table 7.8 (midpoint)
+  found_footprint_m2: 113.1        # 14.5 "MH = 113.1 m2 x TWR_N x depth x 4.91 ph/m3" (12 m base)
+  found_ph_m3: 4.91                # 14.5 dig 4.2 + carry 0.71
+  mortar_ph_m3: 6.91               # 14.6 dig 4.2 + mixing/water 2.0 + carry 0.71
+  fill_quarry_ph_m3: 2.0           # 14.7 Boswinkel 2021: 108, Table 7.2
+  fill_build_ph_m3: 6.29           # 14.7 Boswinkel 2021: 125, Table 7.11
+  basket_kg: 20                    # 14.7 Erasmus 1965: 287 via Turner 2018: 200
+  basket_h_per_m: 0.000444         # 14.7 / 14.3 carry 0.000444 h/m (GEN 68, 205)
+  clearance_scree_ph_m3: 2.0       # 14.8 scree rate, no hardness
+  mudbrick_ph_m3: 8.91             # 14.9 dig 4.2 + moulding 4.0 + carry 0.71
+  bichrome_facing_m: 0.5           # 14.11 phi = min(1, outer cone face x 0.5 m / 565.8)
+  bichrome_detour: 1.3             # 14.11 Lc = max(min_haul, 1.3 x straight distance)
+  bichrome_rails_m: 1000           # 14.11 rails if Lc > 1000 m (pull f/mu_long = 300), else dry ground (f/mu_short)
+  bichrome_ratio_clip: [1.0, 3.0]  # 14.11 slope ratio = clip(C/L of face 0, 1, 3)
+  bichrome_inputs: data/inputs/extra/site_bichrome_dist.csv
+  lift_ref_kg: 450                 # 14.2 default reference mass (block median)
+  food_dir: data/inputs/extra      # 11.1 catchment_file food/site_food_rXXXX.csv -> data/inputs/extra/site_food_rXXXX.csv
+  extra_dir: data/inputs/extra     # mason regions, tribes, wet ground, rasters
+  wet_moves:                       # 16.1 wet:{moves:...} -> provided rasters (never derived)
+    c0281: data/inputs/extra/sardinia_drag_cost_8dir_mu02812_25832_int.tif
+    c0228: data/inputs/extra/sardinia_drag_cost_8dir_mu0228_25832_int.tif
+    c019: data/inputs/extra/sardinia_drag_cost_8dir_mu019_25832_int.tif
+  wet_classes: data/inputs/extra/sardinia_wetground_classes_25832.tif
+  wet_class_bits: {wet500: 1, sandwet500: 2}
+  wet_site_csv: data/inputs/extra/site_wetground.csv
+  mason_regions:
+    tribes: [data/inputs/extra/network_groups_G133_tribe.csv, group]
+    regions8: [data/inputs/extra/mason_regions8.csv, region]
+
+ramp:                              # 14.3 / 14.4 (`ramp` block)
+  dig_ph_m3: 4.2                   # GEN 78, Turner 2018
+  compaction_kg_per_ph: 1000       # GEN 78, Lacquement 2009
+  carry_load_kg: 50                # GEN 68, 205
+  carry_h_per_m: 0.000444          # GEN 68, 205
+  carry_m: 50                      # FREE
+  build_remove_factor: 2           # plan
+  earth_density_kg_m3: 1600        # default; rows override with 1500 / 1700
+  override_slope: 0.2              # 14.4 ramp: one straight ramp to the full tower height, V = 0.5 (H/0.2) H 3.0
+  override_width_m: 3.0

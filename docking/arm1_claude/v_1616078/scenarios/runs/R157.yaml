@@ -1,0 +1,17 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R157
+run_id: R157
+cell: null
+family: haul_variant
+scenario: all_routes_crews_100kg_speed0.447
+overrides:
+  switch.haul_profile:
+    short:
+      pull_kg: 100.0
+      moves: c03
+      speed_ms: 0.447
+    long:
+      pull_kg: 100.0
+      moves: c03
+      speed_ms: 0.447
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

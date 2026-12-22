@@ -1,0 +1,42 @@
+# Project configuration (paths relative to the project root).
+inputs:
+  sites_gpkg: data/nurnet_nuraghi_7167_v2.gpkg
+  sites_layer: sites
+  stone_sets_csv: data/inputs/stone/site_stone_sets.csv
+  lithology_shp: data/inputs/geology/sardinia_lithology_25832.shp
+  lithology_field: STONE
+  drag_cost_tif: data/inputs/costsurface/sardinia_drag_cost_8dir_mu03_25832_int.tif
+  dem_tif: data/inputs/dem/sardinia_dem_GLO30_25832.tif
+  slope_tif: data/inputs/costsurface/sardinia_slope_deg_25832.tif
+  params_yaml: data/inputs/params/parameters_headline.yaml
+outputs:
+  site_haul_csv: data/processed/site_haul.csv
+  cost_mu038_tif: data/processed/cost_mu038_25832_u16.tif
+  cost_mu01_tif: data/processed/cost_mu01_25832_u16.tif
+  cost_check_json: data/processed/prep_cost_check.json
+  site_faces_parquet: data/processed/site_faces.parquet
+  site_faces_stats_json: data/processed/prep_faces_stats.json
+  site_neighbours_parquet: data/processed/site_neighbours.parquet
+  site_neighbours_stats_json: data/processed/prep_neighbours_stats.json
+  prep_notes_md: data/processed/PREP_NOTES.md
+parameters:
+  min_haul_flatm: 15    # D020; OP085 ADD-2 (100 -> 15): = transport.min_haul_flatm of the resolved parameters
+  snap_max_cells: 20    # STONE_RULE rule 4 (600 m at 30 m cells)
+  n_workers: 10         # one process per stone class (<= 16 cores)
+  prep_workers: 8       # scripts/prep_*.py worker processes; 16 was OOM-killed on this shared host (~0.5 GB private per worker); not a model parameter
+# Per-site overrides from the supervisor's audited inputs (DECISION_LOG D024).
+haul_overrides:
+  NID1261600:   # Isola Rossa: on an allowed granite outcrop cell, no snap
+    source_class: granite
+    snapped: false
+    snap_dist_m: 0
+    flag: on_own_outcrop
+  NID1009600:   # Mal di Ventre: on an allowed granite outcrop cell, no snap
+    source_class: granite
+    snapped: false
+    snap_dist_m: 0
+    flag: on_own_outcrop
+# ABM inputs (INTERFACE part A outputs, consumed by model/).
+model:
+  site_faces_parquet: data/processed/site_faces.parquet
+  site_neighbours_parquet: data/processed/site_neighbours.parquet

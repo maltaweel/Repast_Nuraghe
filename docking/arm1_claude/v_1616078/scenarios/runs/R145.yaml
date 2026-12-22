@@ -1,0 +1,13 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R145
+run_id: R145
+cell: null
+family: levy
+scenario: levy_R1130m_40days
+overrides:
+  switch.levy:
+    share: 0.5
+    min_towers: 2
+    R_m: 1130
+    days: 40
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

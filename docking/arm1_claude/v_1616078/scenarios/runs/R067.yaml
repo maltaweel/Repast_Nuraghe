@@ -1,0 +1,10 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R067
+run_id: R067
+cell: null
+family: daybased_literature
+scenario: lit_S8_learning
+overrides:
+  daybased.lit.learning: true
+  engine: daybased
+sea_tables: ''

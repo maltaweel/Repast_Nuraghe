@@ -1,0 +1,16 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R011
+run_id: R011
+cell: null
+family: extra_masonry
+scenario: outer_wall
+overrides:
+  switch.extra_units:
+    wall:
+      min_towers: 5
+      perimeter_by_towers:
+      - 145.0
+      height_m: 6.8
+      thickness_m: 1.9
+      fill: 0.8
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

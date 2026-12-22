@@ -1,0 +1,14 @@
+# D064: checkpoint R019 with ADD-4 L2 + L3 ON (L1, L4 off), the lead
+name: L2L3_R019
+run_id: R019
+cell: null
+family: maintenance
+scenario: collapse_repair_central
+overrides:
+  switch.maintenance:
+    p_collapse: 0.003
+    repair_frac: 0.5
+    occupation_years: 450
+  add4.bedrock_everywhere: true
+  add4.load_per_tonne: true
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

@@ -1,0 +1,20 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R160__rules_A1_ask_fixed_sea5kn
+run_id: R160
+cell: rules_A1_ask_fixed_sea5kn
+family: alliance_rules
+scenario: rules_A1_ask_fixed_sea5kn
+overrides:
+  cooperation.accept_fixed: 0.5
+  cooperation.help_mode: handover
+  cooperation.specialisation: false
+  cooperation.trust: false
+  sea.sea_kn: 5
+  stages.tech_rules: null
+  time.max_seasons: 3000
+  time.phase_frac: null
+  time.start_rate: 0.0022222222
+  time.start_rate_used: true
+  work_party.builders_rule: tower_formula
+  work_party.population_ceiling: null
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea5kn.csv

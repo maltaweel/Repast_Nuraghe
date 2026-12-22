@@ -1,0 +1,10 @@
+# D061: HAUL10 sensitivity row (the lead, 5 Nov): R002 with transport.min_haul_flatm = 10; 10 m sea set and tables
+name: HAUL10
+run_id: HAUL10
+cell: null
+family: headline_sensitivity
+scenario: headline_min_haul_10
+overrides:
+  transport.min_haul_flatm: 10
+sea_tables: data/inputs/sea_sets_v15b_haul10/headline/sites_haul_sea2kn.csv
+faces_parquet: data/processed/add2_haul10/site_faces.parquet

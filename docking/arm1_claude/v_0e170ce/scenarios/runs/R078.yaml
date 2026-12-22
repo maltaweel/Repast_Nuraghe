@@ -1,0 +1,15 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R078
+run_id: R078
+cell: null
+family: daybased_literature
+scenario: lit_high
+overrides:
+  daybased.lit.density: true
+  daybased.lit.dress: fine
+  daybased.lit.haul: mu0.5
+  daybased.lit.lift: ramp
+  daybased.lit.mu: 0.5
+  daybased.lit.quarry: joints_high
+  engine: daybased
+sea_tables: ''

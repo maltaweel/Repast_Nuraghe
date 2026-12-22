@@ -1,0 +1,11 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R052
+run_id: R052
+cell: null
+family: construction
+scenario: field_clearance_50t_ha
+overrides:
+  switch.clearance:
+    Y_t_ha: 50
+    R_m: 1500
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

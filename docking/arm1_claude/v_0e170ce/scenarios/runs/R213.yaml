@@ -1,0 +1,11 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R213
+run_id: R213
+cell: null
+family: daybased_parameter_ends
+scenario: parameter_end_patchwork_hours_per_day_max
+overrides:
+  daybased.site_coop_prob: 0.5
+  engine: daybased
+  time.hours_per_day: 10
+sea_tables: ''

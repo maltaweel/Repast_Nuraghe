@@ -1,0 +1,27 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R167
+run_id: R167
+cell: null
+family: food
+scenario: food_cap_high
+overrides:
+  switch.food_cap:
+    catchment_file: food/site_food_r2000.csv
+    arable_share:
+      I: 1.0
+      II: 1.0
+      III: 1.0
+      IV: 1.0
+      V: 0.0
+      VI: 0.0
+      VII: 0.0
+      VIII: 0.0
+      urban: 0.274
+      water: 0.0
+    cropped_share: 0.5
+    net_yield_kg_ha: 700
+    pasture_kg_ha: 30
+    surplus_share: 0.3
+    ration_kg: 0.9
+    min_hands: 1
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

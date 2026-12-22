@@ -1,0 +1,14 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R158
+run_id: R158
+cell: null
+family: construction
+scenario: ramp_spiral_full_height
+overrides:
+  switch.lift_ramp:
+    kind: spiral
+    h_m: 14.0
+    slope: 0.12
+    width0_m: 3.0
+    width1_m: 1.5
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

@@ -1,0 +1,10 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R146
+run_id: R146
+cell: null
+family: construction
+scenario: bichrome_facing_0.15
+overrides:
+  switch.bichrome:
+    b: 0.15
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

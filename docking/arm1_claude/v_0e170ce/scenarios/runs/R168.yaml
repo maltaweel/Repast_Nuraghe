@@ -1,0 +1,11 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R168
+run_id: R168
+cell: null
+family: stage_rates
+scenario: five_hour_days_walling_dressing
+overrides:
+  switch.stage_rates:
+    build_ph_m3: 3.0934
+    webster_dress_hours: 5.0
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

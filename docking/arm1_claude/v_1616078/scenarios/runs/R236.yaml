@@ -1,0 +1,15 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R236
+run_id: R236
+cell: null
+family: haul_variant
+scenario: walked_blocks_any_mass
+overrides:
+  switch.haul_profile:
+    walk:
+      kg_per_person: 241.67
+      min_crew: 3
+      speed_ms: 0.041667
+      load_h: 0.25
+      min_kg: 0
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

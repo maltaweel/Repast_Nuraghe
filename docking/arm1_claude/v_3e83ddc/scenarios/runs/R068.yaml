@@ -1,0 +1,10 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R068
+run_id: R068
+cell: null
+family: daybased_literature
+scenario: lit_S4c_internal_stair
+overrides:
+  daybased.lit.lift: stair
+  engine: daybased
+sea_tables: ''

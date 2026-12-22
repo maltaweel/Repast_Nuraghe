@@ -1,0 +1,27 @@
+# Constants of the wave-2 mechanisms (D044), transcribed from data/inputs/runs/SCENARIOS.md.
+# They are not in parameters_headline.yaml. model/params.py merges a section into the resolved parameters only
+# when a scenario uses it (tower_base: stages.tech_rules=none / work_party.builders_rule=tower_formula;
+# networks: any networks.* key), so the headline's resolved parameters and run signature are unchanged.
+# Row overrides (e.g. networks.all.groups=G20_system) are applied on top of these defaults.
+
+tower_base:   # SCENARIOS.md section 3
+  builders_base: 50               # 3.2 base 50 ("builders for a 1-tower nuraghe")
+  builders_per_extra_tower: 25    # 3.2 per extra tower 25 ("+ per additional tower (7 towers -> 200)")
+  builders_factor: [0.9, 1.1]     # 3.2 U ~ uniform(0.9, 1.1), the FIRST draw of the site stream
+  builders_clamp: [50, 200]       # 3.2 clamp 50-200
+  track_min_flatm_per_m: 0.5      # 4.3 track cells cost max(0.5 len, ...) (the drag-cost floor max(0.5, |mu+t|/mu) d)
+
+networks:     # SCENARIOS.md section 7 (defaults; the rows set on / all / stone / move / build / reach / tie_loss_refusals)
+  "on": false                     # networks.on=true: requests go only along ties
+  all: {}                         # one tie set for every stage: {groups, shape[, region][, seed_from] | partners}; none = no ties
+  stone: {}                       # quarry + dress tie set (when set, replaces `all` for these stages)
+  move: {}                        # relay leg 1 + transport tie set
+  build: {}                       # build tie set
+  reach: 1                        # hops along ties (2 | 3 in the rows); candidates ordered by (hops, distance, index)
+  tie_loss_refusals: null         # P_D8: remove the i-j tie from every stage set after this many refusals of i by j (FREE)
+  p_tie: 0.9                      # acceptance on a tie: rng_j.random() < p_tie (FREE)
+  broker_people: 1                # people sent per onward hop, walking there and back at return_walk_ms (FREE)
+  density_cell_m: 30000           # region=dense: 30 km cells (plan)
+  generator_seed: 2026            # ties generated once per scenario (provided files carry this seed)
+  inputs_dir: data/inputs/extra   # network_groups_<group>.csv, network_ties_<group>_smallworld.csv
+  seed_inputs_dir: data/inputs/extra_v15b   # D061: network_groups_G20_system_seed_{on,off}_outcrop.csv (v15b)

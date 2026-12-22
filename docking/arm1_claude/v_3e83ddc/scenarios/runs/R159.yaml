@@ -1,0 +1,12 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R159
+run_id: R159
+cell: null
+family: maintenance
+scenario: collapse_repair_high
+overrides:
+  switch.maintenance:
+    p_collapse: 0.005
+    repair_frac: 1.0
+    occupation_years: 700
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

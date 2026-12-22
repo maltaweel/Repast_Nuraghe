@@ -1,0 +1,11 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R099
+run_id: R099
+cell: null
+family: one_value_alternative
+scenario: alt_f_person_kgf_12.7465
+overrides:
+  sea.boat_pull_kg_per_person: 100
+  transport.f_person_kgf: 12.7465
+  transport.pull_kg_per_person: 42.4882
+sea_tables: data/inputs/sea_sets_v15b/pull125/sites_haul_sea2kn.csv

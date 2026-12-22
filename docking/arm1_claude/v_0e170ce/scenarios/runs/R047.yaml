@@ -1,0 +1,15 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R047
+run_id: R047
+cell: null
+family: construction
+scenario: ox_carts_for_complexes
+overrides:
+  switch.carts:
+    min_towers: 2
+    payload_t: 5.0
+    men_per_wagon: 6
+    loaded_ms: 0.46389
+    empty_ms: 0.69444
+    load_ph_per_t: 1.2
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

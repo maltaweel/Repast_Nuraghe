@@ -1,0 +1,10 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R170
+run_id: R170
+cell: null
+family: construction
+scenario: mudbrick_top_4m
+overrides:
+  switch.mudbrick:
+    h_m: 4.0
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

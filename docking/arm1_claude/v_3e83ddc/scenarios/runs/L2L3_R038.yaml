@@ -1,0 +1,21 @@
+# D064: checkpoint R038 with ADD-4 L2 + L3 ON (L1, L4 off), the lead
+name: L2L3_R038
+run_id: R038
+cell: null
+family: alliance_rules
+scenario: rules_A5_full
+overrides:
+  cooperation.help_mode: handover
+  cooperation.shared_quarry: true
+  cooperation.tracks: true
+  sea.sea_kn: null
+  stages.tech_rules: null
+  time.max_seasons: 3000
+  time.phase_frac: null
+  time.start_rate: 0.0022222222
+  time.start_rate_used: true
+  work_party.builders_rule: tower_formula
+  work_party.population_ceiling: null
+  add4.bedrock_everywhere: true
+  add4.load_per_tonne: true
+sea_tables: ''

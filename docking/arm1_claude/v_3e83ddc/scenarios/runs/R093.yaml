@@ -1,0 +1,24 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R093
+run_id: R093
+cell: null
+family: population
+scenario: pop_ugas400_scaled
+overrides:
+  work_party.population_ceiling: null
+  work_party.residents_by_towers:
+  - - 6.9
+    - 55.2
+  - - 55.2
+    - 151.7
+  - - 151.7
+    - 255.2
+  - - 255.2
+    - 358.7
+  - - 358.7
+    - 455.2
+  - - 455.2
+    - 551.8
+  - - 455.2
+    - 551.8
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

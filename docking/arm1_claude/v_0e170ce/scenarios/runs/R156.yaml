@@ -1,0 +1,13 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R156
+run_id: R156
+cell: null
+family: haul_variant
+scenario: loading_1.2ph_per_t
+overrides:
+  switch.haul_profile:
+    short:
+      load_ph_per_t: 1.2
+    long:
+      load_ph_per_t: 1.2
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

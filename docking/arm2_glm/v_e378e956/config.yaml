@@ -1,0 +1,59 @@
+# Single configuration file: all data and output locations live here, never in code.
+# Move the project by editing this file. No machine-specific paths in code, reports or notebooks.
+
+project:
+  name: nuraghe-abm
+  crs_analysis: "EPSG:32632"      # UTM 32N, metres, for all distance/cost work
+  crs_storage: "EPSG:4326"        # WGS84, storage CRS as delivered by Nurnet
+
+data:
+  # All model inputs in one folder (data/used/), built once from Nurnet's data (GeoPortal).
+  # Sources and access dates are recorded per layer in data/used/PROVENANCE.md.
+  dir_used: data/used
+  dir_unused: data/unused
+
+  shared:
+    # Cross-model site set (the lead, 2026-11-04): 7,167 sites, EPSG:25832, fields
+    # UID/NAME/TYPE/COMUNE/PROVINCIA + TWR_N (towers, use exactly), TWR_FILL (1 = assumed),
+    # STONE_REC (recorded building stone). Lives beside the project, never modified.
+    site_file: ../data/nurnet_nuraghi_7167_v2.gpkg
+
+  sources:
+    sites:            # model copy of the shared set + derived stone flags
+      file: data/used/sites.gpkg
+      origin: "the lead's cross-model file (7,167 sites), attributes per Nurnet's data (GeoPortal), accessed 2026-11-04"
+    lithology:        # permitted quarry outcrops
+      file: data/used/lithology.gpkg
+      origin: "Nurnet's data (GeoPortal), nurnet.litologia, accessed 2026-11-04"
+    # Coastline/sea mask: derived from the DEM (land = elevation != nodata; sea = nodata),
+    # per the lead's input check 2026-11-04. No separate coastline layer.
+    # Population: no per-comune input; residents come from the work_party rule + island
+    # ceiling in the parameter file. The per-comune extract is not a model input.
+    # Canonical shared inputs (the lead, 2026-11-04): used for every run, verified by checksum.
+    inputs_dir: ../data/inputs
+    drag_cost:        # 30 m, 8 bands: cost from a cell into neighbour k = N,NE,E,SE,S,SW,W,NW; 0 = no move
+      file: ../data/inputs/costsurface/sardinia_drag_cost_8dir_mu03_25832_int.tif
+      origin: "shared cross-model input; derived from Copernicus GLO-30, SHA256 in data/inputs/SHA256SUMS.txt"
+    slope:
+      file: ../data/inputs/costsurface/sardinia_slope_deg_25832.tif
+      origin: "shared cross-model input; derived from Copernicus GLO-30"
+    dem:
+      file: ../data/inputs/dem/sardinia_dem_GLO30_25832.tif
+      origin: "Copernicus GLO-30 (30 m), shared cross-model input"
+    drag_cost_mu038:
+      file: ../data/inputs/costsurface_mu/sardinia_drag_cost_8dir_mu038_25832_int.tif
+      origin: "shared cross-model reference raster (uint8; bit-identical to the agent's derived copy)"
+    drag_cost_mu01:
+      file: ../data/inputs/costsurface_mu/sardinia_drag_cost_8dir_mu01_25832_int.tif
+      origin: "shared cross-model reference raster (uint16; the agent's uint8 copy clipped and is retired to data/unused)"
+    lithology:
+      file: ../data/inputs/geology/sardinia_lithology_25832.shp
+      origin: "Nurnet's data (GeoPortal), nurnet.litologia + STONE/BUILDSTONE classification, shared cross-model input"
+
+model:
+  seeds: [1, 100]  # first,last inclusive (parameters_headline.yaml seeds.seeds: run i uses seed i)
+
+outputs:
+  dir_results: results
+  dir_figures: results/figures
+  dir_networks: results/networks

@@ -1,0 +1,41 @@
+# Spec addenda (supervisor) that parameters_headline.yaml does not hold. Merged into EVERY resolved parameter set
+# (model/params.py; the prep scripts through scripts/prep_common.py), so the values are in signature.json
+# (params_resolved) and in the run signature. data/inputs/ is not edited.
+addendum:
+  # ADD-1 (supervisor, 2026-11-05 11:43): a site whose own dry-ground (mu 0.38) route to its cheapest face (face 0,
+  # the rank-0 row) is at most this length ALWAYS quarries from face 0: no face draw, no Q choice, no imitation of
+  # the face. Same quantity as the rails threshold transport.long_min_haul_m (PARAMETERS.md line 22). m.
+  near_site_fixed_face_m: 1000
+  # ADD-2 (supervisor, 2026-11-05 12:15): new headline defaults of keys of parameters_headline.yaml, set before a
+  # row's overrides (a row that sets the key keeps its own value).
+  replaces:
+    # min_haul_flatm 100 -> 15 (flat-m and m): the haul of a site on its outcrop and the floor of every whole route,
+    # both terms (also the sea trip's land legs and every switch rule floored at the minimum haul).
+    transport.min_haul_flatm: 15
+# ADD-4 (supervisor relay 2026-11-05 13:58, docs/audit/ADD-4_logic_fixes.md; flags per supervisor 14:16). Each of L1-L4
+# sits behind its own flag, default OFF = exactly the rules before addendum 4 (D058: rails iff the site's dry-ground
+# route L038 > long_min_haul_m; scree off the outcrop; load_unload_h per crew member; the sea rule of PARAMETERS.md
+# 140-141). A row / scenario override add4.<flag>: true turns one on. A row that sets the quantity an item replaces
+# keeps its own rule (model/params.py ADD4_ROW_KEYS switches the flag off for that row unless it sets the flag too).
+# Read in model/mechanisms.py (add4_on and the functions named below) and model/inputs.py apply_site_rule.
+add4:
+  # L1 (mech.rails_by_cost, inputs.apply_site_rule, mech.rail_lay_mh): rails are a choice with a cost. Every site takes
+  # the cheaper of dry ground and rails on its face-0 route (expected transport MH of all its towers' trips; rails
+  # plus rail_lay_mh_per_m x the route's real length max(L, min_haul_flatm), paid once per site route, shared equally over its towers, booked
+  # to transport), applied to every face and leg; replaces long_min_haul_m as the rails threshold. The near-site rule
+  # (ADD-1) keeps its 1,000 m test on L038.
+  rails_cost_choice: false
+  rail_lay_mh_per_m: 2.0   # ASSUMPTION (no literature value; to be tested in sensitivity). man-hours per metre
+  # L2 (mech.quarry_technique): bedrock along joints (quarry_ph_m3_joints_low x hardness) at every site, on or off its
+  # outcrop; the scree rate is unused (a row that sets stages.quarry_rule or stages.quarry_ph_m3_scree keeps it).
+  bedrock_everywhere: true   # D065 (the lead): L2 ON for every row
+  # L3 (mech.load_rate / load_mh / trip_h_land / trip_h_leg, wave3._seg): load + unload = load_ph_per_t x tonnes moved
+  # on a trip (half on a relay leg), independent of crew size and friction; load_unload_h counts as 0 (a row that sets
+  # transport.load_unload_h keeps it).
+  load_per_tonne: true   # D065 (the lead): L3 ON for every row
+  load_ph_per_t: 1.2   # person-hours per tonne = the value of the C3 haul profile
+  # L4 (mech.sea_transport_mh / sea_load_mh / trip_h_sea_parts, inputs.apply_site_rule): sea faces priced the way they
+  # are charged: the land legs on the site's rule (rails where the sea table gives the leg's mu-0.1 cost,
+  # inputs.SEA_RAILS_COLS), a load + unload per tonne (load_ph_per_t) at each of the two landings instead of
+  # sea.transfer_h (a row that sets sea.transfer_h keeps it). The sea tables themselves come from the supervisor (v16).
+  sea_priced_as_charged: false

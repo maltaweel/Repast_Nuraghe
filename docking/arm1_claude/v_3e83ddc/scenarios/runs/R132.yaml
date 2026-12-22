@@ -1,0 +1,10 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R132
+run_id: R132
+cell: null
+family: stage_rates
+scenario: facade_dress_rate_59.5
+overrides:
+  switch.stage_rates:
+    facade_dress_ph_m3: 59.5
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

@@ -1,0 +1,23 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R114
+run_id: R114
+cell: null
+family: population
+scenario: pop_lilliu30_scaled
+overrides:
+  work_party.residents_by_towers:
+  - - 3.7
+    - 29.7
+  - - 29.7
+    - 81.6
+  - - 81.6
+    - 137.2
+  - - 137.2
+    - 192.8
+  - - 192.8
+    - 244.7
+  - - 244.7
+    - 296.6
+  - - 244.7
+    - 296.6
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

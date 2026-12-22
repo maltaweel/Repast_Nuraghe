@@ -1,0 +1,20 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R037
+run_id: R037
+cell: null
+family: alliance_rules
+scenario: rules_A5_full_freerider
+overrides:
+  cooperation.defector_frac: 0.2
+  cooperation.help_mode: handover
+  cooperation.shared_quarry: true
+  cooperation.tracks: true
+  sea.sea_kn: null
+  stages.tech_rules: null
+  time.max_seasons: 3000
+  time.phase_frac: null
+  time.start_rate: 0.0022222222
+  time.start_rate_used: true
+  work_party.builders_rule: tower_formula
+  work_party.population_ceiling: null
+sea_tables: ''

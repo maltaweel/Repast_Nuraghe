@@ -1,0 +1,84 @@
+# Engine B (day-based model) constants: SCENARIOS.md section 19 (and 14.3 for the ramp earth cost).
+# Merged into the resolved parameters as the `daybased` section; a row's `daybased.*` overrides replace these.
+# Every other value (hours_per_day, stone.*, transport.*, stages.*, sea.*) is read from parameters_headline.yaml.
+daybased:
+  # 19.4 cooperation (FREE levels); baseline p_coop 1, no help
+  p_coop: 1.0
+  site_coop_prob: null          # 0.5 = patchwork: the whole site has p = 1 with probability 0.5, else 0
+  household_size: 5
+  inter_site_help: false
+  help_radius_m: 10000.0        # nearest started, unfinished site within 10,000 m
+  # 19.2 builders: B = int(min(200, max(50, round(round(50 + 25 (TWR_N - 1)) U)))), U ~ uniform(0.9, 1.1)
+  builders_base: 50
+  builders_per_extra_tower: 25
+  builders_clamp: [50, 200]
+  builders_factor: [0.9, 1.1]
+  # 19.3 blocks: chunks of int(target / 450) + 16 ("the chunk divisor uses the unscaled 450"; B03)
+  chunk_divisor_kg: 450.0
+  chunk_extra: 16
+  # 19.1 schedule
+  safety_days: 20000            # x number of cohorts when phased
+  phase_stream: 4242            # cohorts default_rng([seed, 4242]).permutation(N)
+  # 19.5 literature quarry rates (ph/m3; Boswinkel 2021 Table 7.2): scree / joints_low from stages.*, joints_high here
+  quarry_ph_m3_joints_high: 17.5
+  # 19.5 Webster class totals (lit.classes): tonnes and man-days quarry / dress / build per CLASS (not per tower)
+  classes:
+    - {min_towers: 1, max_towers: 1, tonnes: 1350, md: [500, 1300, 700]}
+    - {min_towers: 2, max_towers: 3, tonnes: 3100, md: [1200, 3000, 1600]}
+    - {min_towers: 4, max_towers: 99, tonnes: 6700, md: [2500, 6400, 3500]}
+  # 19.5 ramp: one straight ramp per tower, V = 0.5 (H / slope) H width, at the earth cost of 14.3
+  # the earth density is the section-2 key ramp.earth_density_kg_m3 (top-level `ramp` block below; D056, OP085 B7)
+  ramp: {h_m: 14.0, slope: 0.2, width_m: 3.0, dig_ph_m3: 4.2,
+         compaction_kg_ph: 1000.0, carry_load_kg: 50.0, carry_h_per_m: 0.000444, carry_m: 50.0,
+         build_remove_factor: 2.0}
+  # 19.6 oxen
+  oxen: {men_per_team: 2, yoke_force_n: 515.0, eff: [0.95, 0.80, 0.63], speed_ms: 0.75, oxen_per_yoke: 2,
+         g: 9.81}
+  # 19.7 literature switches (defaults = lit_webster)
+  lit:
+    quarry: webster             # webster | scree | joints_low | joints_high
+    dress: webster              # webster | none | fine
+    lift: webster               # webster | lever | stair | ramp
+    mu: 0.3
+    haul: base                  # base | mu0.38 | mu0.1 | mu0.05 | mu0.5 | buildstone | buildstone_mu0.1 | complexfar
+    density: false
+    learning: false
+    classes: false
+    onsite: false
+    oxen: false
+  lit_rules: null               # realistic | realistic_oxen
+
+# SCENARIOS.md section 2: `ramp.earth_density_kg_m3` | number | Earth density of the ramp rule (section 14.3;
+# default 1600). Not in parameters_headline.yaml: merged as the top-level `ramp` section (a row may override it).
+ramp:
+  earth_density_kg_m3: 1600.0
+
+# Spec addenda (supervisor) for engine B: dotted keys set over parameters_headline.yaml in EVERY run, BEFORE the
+# row's overrides, so a row that sets its own value keeps it (model_b/params.py:resolve; D057). The applied
+# addenda are recorded in the resolved params (`addenda`), hence in signature.json and the run signature.
+addenda:
+  # ADD-2 (supervisor, 2026-11-05 12:15): minimum haul 100 -> 15 (flat-m and m): the haul of a site on its outcrop
+  # and the floor of every whole route, in both the flat-m and the real-m term (SCENARIOS.md 19.6 trip formula,
+  # 19.6 onsite, unreachable sites = a local quarry at the minimum haul). Rows with their own value keep it.
+  ADD-2:
+    transport.min_haul_flatm: 15
+  # ADD-4 (supervisor, 2026-11-05 13:58; docs/audit/ADD-4_logic_fixes.md; scope 14:16): logic fixes L1-L4, each
+  # behind its own flag in the `add4` block below, default OFF (OFF = engine B exactly as before addendum 4); a row
+  # override `add4.<flag>=true` turns one on. The new parameters sit here and act only when their flag is on:
+  #   rail_lay_mh_per_m: add4.rails_cost_choice (L1)   load_ph_per_t: add4.load_per_tonne (L3)
+  ADD-4:
+    transport.rail_lay_mh_per_m: 2.0
+    transport.load_ph_per_t: 1.2
+  # ADD-4 flags (resolved as the top-level `add4` section; model_b/params.py:resolve, validate, add4_on):
+  #  rails_cost_choice     L1 realistic rule: rails vs dry ground by total transport MH incl. rail laying, not the
+  #                        1,000 m threshold (model_b/haul.py:site_specs, rails_by_cost); realistic_oxen unchanged
+  #  bedrock_everywhere    L2 lit_rules quarry joints_low on and off the outcrop (model_b/haul.py:stage_terms)
+  #  load_per_tonne        L3 loading = load_ph_per_t x tonnes per trip, by the dragging crew; per-crew
+  #                        load_unload_h -> 0 unless the row sets it (params.resolve; sim.IslandB; site.simulate_load)
+  #  sea_priced_as_charged L4 accepted for cross-engine rows; no effect in engine B (no sea-face choice: the sea
+  #                        mode and trip come from the provided sea table, SC:911-912)
+  add4:
+    rails_cost_choice: false
+    bedrock_everywhere: false   # D066 (the lead): L2 inert in engine B (season-based engine only)
+    load_per_tonne: false   # D066 (the lead): L3 inert in engine B (season-based engine only)
+    sea_priced_as_charged: false

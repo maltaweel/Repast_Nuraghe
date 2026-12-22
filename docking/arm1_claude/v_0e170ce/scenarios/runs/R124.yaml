@@ -1,0 +1,12 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R124
+run_id: R124
+cell: null
+family: construction
+scenario: lintel_1500kg
+overrides:
+  switch.lintel:
+    max_asks: 10
+    fallback_seasons: 5
+    kg: 1500
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

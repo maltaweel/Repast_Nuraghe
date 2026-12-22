@@ -1,0 +1,10 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R021
+run_id: R021
+cell: null
+family: construction
+scenario: mud_mortar_0.05
+overrides:
+  switch.mortar:
+    m: 0.05
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

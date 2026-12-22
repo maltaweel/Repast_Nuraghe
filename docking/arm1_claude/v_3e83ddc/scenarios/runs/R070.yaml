@@ -1,0 +1,11 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R070
+run_id: R070
+cell: null
+family: daybased_literature
+scenario: lit_S3a_rails_tallow
+overrides:
+  daybased.lit.haul: mu0.1
+  daybased.lit.mu: 0.1
+  engine: daybased
+sea_tables: ''

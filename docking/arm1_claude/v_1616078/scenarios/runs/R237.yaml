@@ -1,0 +1,15 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R237
+run_id: R237
+cell: null
+family: master_masons
+scenario: master_masons_small
+overrides:
+  switch.masons:
+    pool0: 10
+    per_new: 50
+    vault_share: 0.5
+    need: tholos
+    exempt_types:
+    - Nuraghe a corridoio (protonuraghe)
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

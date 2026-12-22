@@ -1,0 +1,9 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R026
+run_id: R026
+cell: null
+family: help_mode
+scenario: help_handover_P10
+overrides:
+  cooperation.help_mode: handover
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

@@ -1,0 +1,12 @@
+# D064: checkpoint HAUL10 with ADD-4 L2 + L3 ON (L1, L4 off), the lead
+name: L2L3_HAUL10
+run_id: HAUL10
+cell: null
+family: headline_sensitivity
+scenario: headline_min_haul_10
+overrides:
+  transport.min_haul_flatm: 10
+  add4.bedrock_everywhere: true
+  add4.load_per_tonne: true
+sea_tables: data/inputs/sea_sets_v15b_haul10/headline/sites_haul_sea2kn.csv
+faces_parquet: data/processed/add2_haul10/site_faces.parquet

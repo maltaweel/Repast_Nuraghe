@@ -1,0 +1,11 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R134
+run_id: R134
+cell: null
+family: stage_rates
+scenario: quarry_joints_rate_17.5
+overrides:
+  switch.stage_rates:
+    quarry_ph_m3:
+      joints_low: 17.5
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

@@ -1,0 +1,13 @@
+# D064: checkpoint R053 with ADD-4 L2 + L3 ON (L1, L4 off), the lead
+name: L2L3_R053
+run_id: R053
+cell: null
+family: daybased_literature
+scenario: lit_S3c_dry_ground
+overrides:
+  daybased.lit.haul: mu0.38
+  daybased.lit.mu: 0.38
+  engine: daybased
+  add4.bedrock_everywhere: true
+  add4.load_per_tonne: true
+sea_tables: ''

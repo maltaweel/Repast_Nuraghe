@@ -1,0 +1,18 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R005
+run_id: R005
+cell: null
+family: stage_rates
+scenario: stage_rates_combined
+overrides:
+  switch.haul_profile:
+    short:
+      load_ph_per_t: 1.2
+    long:
+      load_ph_per_t: 1.2
+  switch.stage_rates:
+    quarry_ph_m3:
+      joints_low: 17.5
+    build_ph_m3: 7.849
+    facade_dress_ph_m3: 59.5
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

@@ -1,0 +1,4 @@
+# Headline scenario P10: the headline parameter file unchanged (no overrides).
+# Overrides use dotted keys into parameters_headline.yaml, e.g.  cooperation.requests: false
+name: headline_P10
+overrides: {}

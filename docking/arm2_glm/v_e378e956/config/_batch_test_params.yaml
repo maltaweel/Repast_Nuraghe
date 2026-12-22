@@ -1,0 +1,243 @@
+cooperation:
+  R_m: 10000.0
+  accept_fixed: null
+  alliance_threshold: 0.7
+  alpha: 0.5
+  b: 0.85
+  beta0: 0.0
+  beta1: 2.0
+  beta2: 0.05
+  beta3: 0.2
+  defector_frac: 0.0
+  delta_down: 0.2
+  delta_up: 0.1
+  epsilon: 0.1
+  help_mode: join
+  imitation: true
+  join_hands_per_block:
+    build: 6
+    dress: 2
+    quarry: 4
+  l1_rail_choice: false
+  l2_bedrock_all: false
+  l3_load_per_tonne: false
+  l4_sea_as_charged: false
+  max_asks: 3
+  p_imit: 0.3
+  relay_fractions:
+  - 0.25
+  - 0.5
+  - 0.75
+  relay_min_flatm: 300
+  requests: true
+  setup_mh: 200.0
+  shared_quarry: false
+  specialisation: true
+  track_cost_mh_per_m: 2.0
+  track_mu: 0.1
+  tracks: false
+  trust: true
+  trust0: 0.5
+derived:
+  boat_factor: 0.5
+  build_ph_per_tower: 2800.0
+  dress_ph_per_tower_webster: 10400.0
+  facade_extra_ph_per_tower: 18975.187783537553
+  hoist_ph_per_block_m: 0.4111111111111111
+  lift_ph_per_piece_lever: 2.178959350123636
+  lift_ph_per_piece_stair: 0.3702707374004564
+  n_courses: 16
+  pull_kg_per_person_long: 300.0
+  pull_kg_per_person_short: 78.94736842105263
+  quarry_ph_per_tower_joints_low: 6280.3855825649625
+  quarry_ph_per_tower_scree: 1131.6010058675608
+  quarry_ph_per_tower_webster: 2500.0
+  stone_m3_per_tower: 565.8005029337804
+sea:
+  attach_radius_blocks: 2
+  beach_max_slope_deg: 10
+  beach_max_z_m: 10
+  boat_pull_kg_per_person: 100
+  coast_band_m: 2000
+  crew: 10
+  hoist_max_z_m: 5
+  knot_ms: 0.514444
+  land_band_m: 5000
+  payload_kg: 2000
+  people_embark_h: 0.25
+  people_max_h: 6.0
+  people_walk_to_landing_m: 2000
+  sea_band_m: 2000
+  sea_face_crews: 'land legs: crews at mu 0.38 (f_person_kgf/0.38 kg per person);
+    boat leg: crews at pull_kg_per_person'
+  sea_grid_factor: 3
+  sea_kn: 2
+  sea_trip_formula: (max(C1,100)+max(C2,100))/drag_speed/3600 + (max(L1,100)+max(L2,100))/return_walk/3600
+    + 2 x transfer_h + boat_factor x 2 x sea_km x 1000/(kn x knot_ms)/3600
+  transfer_h: 0.25
+seeds:
+  decision_stream: default_rng([seed, uid_int, 7])
+  run_stream: default_rng([seed, 99991])
+  seeds:
+  - 1
+  - 1
+  site_stream: default_rng([seed, uid_int])
+stages:
+  dress_fine_min_towers: 3
+  dress_none_max_towers: 1
+  facade:
+    cyclopean_ph_m3_mid: 40.95
+    facade_ph_m3_mid: 131.2
+  facing_thickness_m: 0.5
+  fine_min_towers: 2
+  geometry:
+    base_diam_m: 12.0
+    course_height_m: 0.9
+    top_diam_m: 6.8
+    tower_height_m: 14.0
+  learning_on: true
+  learning_rate: 0.15
+  lever_ph_per_block_course: 0.37
+  lift_rule:
+    by_type:
+      Nuraghe a corridoio (protonuraghe): lever
+    default: stair
+  lift_share_of_build: 0.5
+  quarry_ph_m3_joints_low: 11.1
+  quarry_ph_m3_scree: 2.0
+  quarry_rule:
+    off_outcrop: scree
+    on_outcrop: joints_low
+  split_cost_mh: 1.0
+  stair_lever_last_m: 1.0
+  webster_day_fix: true
+  webster_day_hours:
+    build: 8
+    dress: 8
+    quarry: 5
+    transport: 5
+  webster_md_per_tower_build: 700
+  webster_md_per_tower_dress: 1300
+  webster_md_per_tower_quarry: 500
+stone:
+  allowed_stones:
+  - limestone/marble
+  - metamorphic
+  - basalt
+  - granite
+  - acid volcanic
+  - trachyte
+  - andesite
+  block_draw_rule: lognormal(log(median x mf), sigma) clipped to [min x mf, max x
+    mf], drawn until the cumulative mass reaches tonnes_per_tower x TWR_N x mf (crossing
+    block included)
+  block_max_kg: 2400
+  block_median_kg: 450
+  block_min_kg: 60
+  block_sigma: 0.6
+  density_kg_m3:
+    basalt: 3000
+    granite: 2700
+    limestone/marble: 2600
+    metamorphic: 2750
+  density_on: true
+  hardness:
+    basalt: 2.0
+    granite: 2.0
+    limestone/marble: 1.0
+    metamorphic: 1.0
+  materiale_citation: Nurnet's data (GeoPortal), recorded building material per site
+  materiale_map:
+    Andesite:
+    - andesite
+    Basalto:
+    - basalt
+    Calcare:
+    - limestone/marble
+    Granito:
+    - granite
+    Ignimbrite:
+    - acid volcanic
+    - trachyte
+    - tuff
+    Marmo:
+    - limestone/marble
+    Porfido:
+    - granite
+    - other intrusive
+    Riolite (Liparite):
+    - acid volcanic
+    - trachyte
+    - tuff
+    Scisto:
+    - schist
+    - metamorphic
+    Trachite:
+    - acid volcanic
+    - trachyte
+    - tuff
+    Tufo (Ignimbrite):
+    - acid volcanic
+    - trachyte
+    - tuff
+  nodata_snap_radius_cells: 20
+  rasterize_all_touched: false
+  stone_rule: hybrid
+  tonnes_per_tower: 1350
+  unreachable_policy: local_min_haul
+  webster_density_kg_m3: 2386
+time:
+  hours_per_day: 8
+  max_seasons: 20000
+  n_phases: 10
+  phase_cohort_rule: 'random permutation per seed, cohort k = order[floor(k*N/10)
+    : floor((k+1)*N/10)]'
+  phase_frac: null
+  phase_stream: 4242
+  season_days: 90
+  start_rate: 1
+  start_rate_used: true
+transport:
+  baseline_mu: 0.3
+  drag_cost_formula: cost per move = max(0.5, |mu + t| / mu) x d, t = clip(dz/d, -1,
+    1), d = 30 m or 42.43 m, rounded to whole flat-metres
+  drag_speed_ms: 0.27
+  f_person_kgf: 30
+  k_quarries: 5
+  kbest_max_settle: 3000000
+  kbest_route_note: k-best face routes are found at mu 0.3; the site's own mu (0.38
+    or 0.1) re-prices the same moves
+  load_ph_per_t: 1.2
+  load_unload_h: 0.25
+  long_min_haul_m: 1000
+  min_haul_flatm: 15
+  mu_long: 0.1
+  mu_short: 0.38
+  near_site_fixed_face_m: 1000
+  pull_kg_per_person: 100
+  rail_lay_mh_per_m: 2.0
+  return_walk_ms: 1.39
+  trip_h_formula: max(C, min_haul_flatm)/drag_speed_ms/3600 + max(L, min_haul_flatm)/return_walk_ms/3600
+    + load_unload_h
+work_party:
+  adult_share: 0.4
+  builders_formula: max(1, floor(adult_share x residents + 0.5))
+  population_ceiling: 300000
+  population_ceiling_redraw: 'if a cohort''s residents exceed the ceiling: redraw
+    all residents from default_rng([seed, 31337, k]), k = 1..100, then scale down
+    proportionally'
+  residents_by_towers:
+  - - 5
+    - 40
+  - - 40
+    - 110
+  - - 110
+    - 185
+  - - 185
+    - 260
+  - - 260
+    - 330
+  - - 330
+    - 400
+  - - 330
+    - 400

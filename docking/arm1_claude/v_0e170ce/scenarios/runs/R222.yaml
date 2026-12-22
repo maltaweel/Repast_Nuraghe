@@ -1,0 +1,11 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R222
+run_id: R222
+cell: null
+family: daybased_parameter_ends
+scenario: parameter_end_none_block_sigma_max
+overrides:
+  daybased.p_coop: 0
+  engine: daybased
+  stone.block_sigma: 0.9
+sea_tables: ''

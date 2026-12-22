@@ -1,0 +1,11 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R205
+run_id: R205
+cell: null
+family: daybased_parameter_ends
+scenario: parameter_end_mixed_block_median_kg_max
+overrides:
+  daybased.p_coop: 0.5
+  engine: daybased
+  stone.block_median_kg: 1000
+sea_tables: ''

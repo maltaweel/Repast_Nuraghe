@@ -1,0 +1,72 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R452__P_G20_kmesh4_south_phased_P20__smoke
+run_id: R452
+cell: P_G20_kmesh4_south_phased_P20
+family: pre_networks_grid
+scenario: P_G20_kmesh4_south_phased_P20
+overrides:
+  cooperation.help_mode: handover
+  cooperation.specialisation: false
+  cooperation.trust: false
+  networks.all.groups: G20_system
+  networks.all.region: south
+  networks.all.shape: kmesh4
+  networks.on: true
+  sea.sea_kn: null
+  stages.tech_rules: null
+  time.max_seasons: 3000
+  time.phase_frac: 0.2
+  work_party.builders_rule: tower_formula
+  work_party.population_ceiling: null
+sea_tables: ''
+sites:
+- NID9067800
+- NID0168700
+- NID1697100
+- NID1716600
+- NID1153300
+- NID0144900
+- NID0145100
+- NID1499000
+- NID0196500
+- NID0350500
+- NID0416700
+- NID2008500
+- NID0526900
+- NID0606600
+- NID9313500
+- NID9313600
+- NID9313700
+- NID0207600
+- NID9313900
+- NID9314100
+- NID9314200
+- NID0218100
+- NID9057900
+- NID9070700
+- NID0101100
+- NID1029500
+- NID1034100
+- NID1072000
+- NID0249700
+- NID1080600
+- NID1253700
+- NID1282500
+- NID1423500
+- NID0150100
+- NID0155700
+- NID1591300
+- NID1654200
+- NID1654400
+- NID0270200
+- NID1774900
+- NID1834000
+- NID1942300
+- NID1949800
+- NID1962400
+- NID1964700
+- NID1964900
+- NID1967300
+- NID1975100
+- NID1986200
+- NID0324100

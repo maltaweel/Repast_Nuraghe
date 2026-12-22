@@ -1,0 +1,10 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R187
+run_id: R187
+cell: null
+family: daybased_cooperation
+scenario: coop_full
+overrides:
+  daybased.p_coop: 1
+  engine: daybased
+sea_tables: ''

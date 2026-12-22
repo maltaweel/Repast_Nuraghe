@@ -1,0 +1,10 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R086
+run_id: R086
+cell: null
+family: leave_one_out
+scenario: leave_one_out_facade
+overrides:
+  stages.facade.cyclopean_ph_m3_mid: 40.85
+  stages.facade.facade_ph_m3_mid: 131.5
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

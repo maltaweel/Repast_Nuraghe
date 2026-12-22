@@ -1,0 +1,14 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R008
+run_id: R008
+cell: null
+family: demography
+scenario: demographic_growth_r0.0035
+overrides:
+  switch.demog:
+    r: 0.0035
+    span_seasons: 550
+  time.phase_frac: null
+  time.start_rate_used: false
+  work_party.population_ceiling: null
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

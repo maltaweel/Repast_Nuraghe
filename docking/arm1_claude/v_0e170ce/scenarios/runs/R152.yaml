@@ -1,0 +1,15 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R152
+run_id: R152
+cell: null
+family: extra_masonry
+scenario: rifascio_perimeter120m_share0.5
+overrides:
+  switch.rifascio:
+    min_towers: 4
+    perimeter_m: 120
+    height_m: 7.0
+    thickness_m: 3.0
+    fill: 0.8
+    share: 0.5
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

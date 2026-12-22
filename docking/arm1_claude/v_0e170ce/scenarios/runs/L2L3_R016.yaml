@@ -1,0 +1,24 @@
+# D064: checkpoint R016 with ADD-4 L2 + L3 ON (L1, L4 off), the lead
+name: L2L3_R016
+run_id: R016
+cell: null
+family: pre_networks
+scenario: P_G20_system_kmesh4
+overrides:
+  cooperation.help_mode: handover
+  cooperation.specialisation: false
+  cooperation.trust: false
+  networks.all.groups: G20_system
+  networks.all.shape: kmesh4
+  networks.on: true
+  sea.sea_kn: null
+  stages.tech_rules: null
+  time.max_seasons: 3000
+  time.phase_frac: null
+  time.start_rate: 0.0022222222
+  time.start_rate_used: true
+  work_party.builders_rule: tower_formula
+  work_party.population_ceiling: null
+  add4.bedrock_everywhere: true
+  add4.load_per_tonne: true
+sea_tables: ''

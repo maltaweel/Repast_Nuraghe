@@ -1,0 +1,10 @@
+# D064: checkpoint R002 with ADD-4 L2 + L3 ON (L1, L4 off), the lead
+name: L2L3_R002
+run_id: R002
+cell: null
+family: headline
+scenario: headline
+overrides:
+  add4.bedrock_everywhere: true
+  add4.load_per_tonne: true
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

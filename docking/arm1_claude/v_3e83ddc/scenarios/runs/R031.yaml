@@ -1,0 +1,23 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R031
+run_id: R031
+cell: null
+family: pre_networks
+scenario: P_D8_G20_kmesh4_tieloss
+overrides:
+  cooperation.help_mode: handover
+  cooperation.specialisation: false
+  cooperation.trust: false
+  networks.all.groups: G20_system
+  networks.all.shape: kmesh4
+  networks.on: true
+  networks.tie_loss_refusals: 2
+  sea.sea_kn: null
+  stages.tech_rules: null
+  time.max_seasons: 3000
+  time.phase_frac: null
+  time.start_rate: 0.0022222222
+  time.start_rate_used: true
+  work_party.builders_rule: tower_formula
+  work_party.population_ceiling: null
+sea_tables: ''

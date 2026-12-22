@@ -1,0 +1,15 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R111
+run_id: R111
+cell: null
+family: one_value_alternative
+scenario: alt_land_crew_pull_21kg
+overrides:
+  switch.haul_profile:
+    short:
+      pull_kg: 21.0
+      moves: c03
+    long:
+      pull_kg: 21.0
+      moves: c03
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

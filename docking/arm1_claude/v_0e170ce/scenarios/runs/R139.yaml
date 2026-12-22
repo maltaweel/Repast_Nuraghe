@@ -1,0 +1,12 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R139
+run_id: R139
+cell: null
+family: build_order
+scenario: emulation_strength0.1_R5000m
+overrides:
+  switch.phase_order:
+    rule: emulation
+    strength: 0.1
+    R_m: 5000
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

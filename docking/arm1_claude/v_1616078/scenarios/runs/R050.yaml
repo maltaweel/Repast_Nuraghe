@@ -1,0 +1,21 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R050
+run_id: R050
+cell: null
+family: construction
+scenario: single_tower_size_draw
+overrides:
+  switch.size_draw:
+    floor_shares:
+    - 0.58
+    - 0.38
+    - 0.04
+    volume:
+    - 0.6
+    - 1.0
+    - 1.4
+    height:
+    - 0.6
+    - 1.0
+    - 1.4
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

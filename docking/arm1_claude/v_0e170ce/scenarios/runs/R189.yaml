@@ -1,0 +1,11 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R189
+run_id: R189
+cell: null
+family: daybased_parameter_ends
+scenario: parameter_end_full_hours_per_day_min
+overrides:
+  daybased.p_coop: 1
+  engine: daybased
+  time.hours_per_day: 6
+sea_tables: ''

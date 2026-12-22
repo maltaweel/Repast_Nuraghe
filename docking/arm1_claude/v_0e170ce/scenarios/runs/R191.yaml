@@ -1,0 +1,11 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R191
+run_id: R191
+cell: null
+family: daybased_parameter_ends
+scenario: parameter_end_full_household_size_min
+overrides:
+  daybased.household_size: 3
+  daybased.p_coop: 1
+  engine: daybased
+sea_tables: ''

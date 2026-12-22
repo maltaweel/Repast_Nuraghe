@@ -1,0 +1,16 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R165
+run_id: R165
+cell: null
+family: build_order
+scenario: protonuraghi_first_typecost_low
+overrides:
+  switch.phase_order:
+    rule: types_first
+    types:
+    - Nuraghe a corridoio (protonuraghe)
+  switch.type_cost:
+    Nuraghe a corridoio (protonuraghe):
+      volume: 0.835
+      height: 0.357
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

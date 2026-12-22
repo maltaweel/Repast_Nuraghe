@@ -1,0 +1,27 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R151
+run_id: R151
+cell: null
+family: food
+scenario: feast_attraction_beta2
+overrides:
+  switch.feast_attract:
+    catchment_file: food/site_food_r1500.csv
+    arable_share:
+      I: 1.0
+      II: 1.0
+      III: 1.0
+      IV: 1.0
+      V: 0.0
+      VI: 0.0
+      VII: 0.0
+      VIII: 0.0
+      urban: 0.274
+      water: 0.0
+    cropped_share: 0.5
+    net_yield_kg_ha: 440
+    pasture_kg_ha: 15
+    surplus_share: 0.2
+    ration_kg: 1.0
+    beta4: 2.0
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

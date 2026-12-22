@@ -1,0 +1,11 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R039
+run_id: R039
+cell: null
+family: build_order
+scenario: staged_complexes_share0.0
+overrides:
+  switch.phase_order:
+    rule: staged
+    staged_share: 0.0
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

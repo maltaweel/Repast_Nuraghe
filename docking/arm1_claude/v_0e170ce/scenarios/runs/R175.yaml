@@ -1,0 +1,30 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R175
+run_id: R175
+cell: null
+family: extra_masonry
+scenario: outer_wall_and_village_high
+overrides:
+  switch.extra_units:
+    wall:
+      min_towers: 4
+      perimeter_by_towers:
+      - 177.2
+      height_m: 10.0
+      thickness_m: 2.0
+      fill: 0.8
+    village:
+      min_towers: 2
+      huts_by_towers:
+      - 0
+      - 40
+      - 60
+      - 100
+      - 150
+      - 200
+      - 200
+      hut_diam_m: 4.5
+      wall_thick_m: 1.0
+      wall_height_m: 2.0
+      fill: 0.8
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

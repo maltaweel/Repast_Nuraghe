@@ -1,0 +1,22 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R164__P_G133_tribe_complete_sea5kn
+run_id: R164
+cell: P_G133_tribe_complete_sea5kn
+family: pre_networks
+scenario: P_G133_tribe_complete_sea5kn
+overrides:
+  cooperation.help_mode: handover
+  cooperation.specialisation: false
+  cooperation.trust: false
+  networks.all.groups: G133_tribe
+  networks.all.shape: complete
+  networks.on: true
+  sea.sea_kn: 5
+  stages.tech_rules: null
+  time.max_seasons: 3000
+  time.phase_frac: null
+  time.start_rate: 0.0022222222
+  time.start_rate_used: true
+  work_party.builders_rule: tower_formula
+  work_party.population_ceiling: null
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea5kn.csv

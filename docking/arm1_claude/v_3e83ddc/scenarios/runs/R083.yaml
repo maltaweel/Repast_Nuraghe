@@ -1,0 +1,10 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R083
+run_id: R083
+cell: null
+family: leave_one_out
+scenario: leave_one_out_density
+overrides:
+  stone.density_kg_m3.basalt: 2950
+  stone.density_kg_m3.granite: 2650
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

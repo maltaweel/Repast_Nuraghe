@@ -1,0 +1,14 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R161
+run_id: R161
+cell: null
+family: haul_variant
+scenario: wetted_sand_minus40pct
+overrides:
+  switch.haul_profile:
+    wet:
+      mu: 0.228
+      moves: c0228
+      mode: route_share
+      key: sandwet500
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv

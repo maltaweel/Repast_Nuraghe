@@ -1,0 +1,10 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R059
+run_id: R059
+cell: null
+family: daybased_literature
+scenario: lit_S6_density
+overrides:
+  daybased.lit.density: true
+  engine: daybased
+sea_tables: ''

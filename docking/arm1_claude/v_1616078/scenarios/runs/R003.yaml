@@ -1,0 +1,23 @@
+# written by scripts/runlist.py (D041); overrides of parameters_headline.yaml
+name: R003
+run_id: R003
+cell: null
+family: population
+scenario: residents_fixed_at_class_midpoint
+overrides:
+  work_party.residents_by_towers:
+  - - 22.5
+    - 22.5
+  - - 75
+    - 75
+  - - 147.5
+    - 147.5
+  - - 222.5
+    - 222.5
+  - - 295
+    - 295
+  - - 365
+    - 365
+  - - 365
+    - 365
+sea_tables: data/inputs/sea_sets_v15b/headline/sites_haul_sea2kn.csv
