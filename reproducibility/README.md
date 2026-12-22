@@ -14,8 +14,10 @@ on acceptance.
 | Runs added in the revision (season-length check runs, extra seeds) | `reproducibility/revision/queue_revision.tsv` | run with `code/` and the configurations above (below) |
 | Post-processing of the revision runs | `reproducibility/revision/*.py` | SHA-256 in `reproducibility/SHA256SUMS` |
 | Docking package (final specification, addenda, instruction log) | not in this repository (see below) | `reproducibility/docking_package_SHA256SUMS` |
+| Code of the two docking arms (the re-implementations) | `docking/` (from `revision-2`) | code versions of the original trees and SHA-256 of their files in `docking/ORIGINAL_SHA256SUMS`; cleaning check in `docking/VERIFICATION.md`; `docking/SHA256SUMS` |
 
-Release tags: `submitted-2026-11` (commit `440e66d`, the version submitted) and `revision-1` (this version).
+Release tags: `submitted-2026-11` (commit `440e66d`, the version submitted), `revision-1` (the revised version) and
+`revision-2` (this version: adds the docking arms' code in `docking/`; model code and configurations unchanged).
 
 ## The final specification and the docking package
 
@@ -30,8 +32,11 @@ and the SHA-256 of every file are in `docking_package_SHA256SUMS`, so a copy can
 (`sha256sum -c docking_package_SHA256SUMS` in the package folder). SHA-256 of the package archive
 `docking_package_2026-11-14.zip`: `7e786807cbc3f17f0b87d51c9dc1898e922337e7077c90cc09a900d640cd38c5`.
 
-The two re-implementations (docking arms) are not part of this release; Appendix S3 gives the code version behind
-every arm value reported.
+The code of the two re-implementations (docking arms) is in `docking/` (see `docking/README.md`): for each arm the
+tree behind the arm values reported in Appendix S3, with their code versions. For the public release the trees are
+cleaned of names, host paths and infrastructure comments; `docking/VERIFICATION.md` shows, with an AST-identity check
+against the original trees, that the code is otherwise unchanged. The original trees, which give the code versions
+cited in Appendix S3, are archived with the data package.
 
 ## Results-to-files mapping
 

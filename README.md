@@ -193,7 +193,12 @@ seeds: `reproducibility/revision/queue_revision.tsv`, run with `code/run_queue.s
 The docking package (the final specification: the specification as sent with addenda a-k and the numbered instruction
 log) and the output files named there are not in this repository; they go into the archived results package, and
 `reproducibility/docking_package_SHA256SUMS` lists the SHA-256 of every file of the docking package.
-Release tags: `submitted-2026-11` (the version submitted) and `revision-1` (the revised version).
+The code of the two docking arms (the independent re-implementations of the model from its written specification by
+two AI agents; Appendix S3) is in [`docking/`](docking/README.md), with the tree behind every arm value reported. It
+is cleaned of names, host paths and infrastructure comments, with an AST-identity check against the original trees
+(`docking/VERIFICATION.md`); the original trees and their code versions are archived with the data package.
+Release tags: `submitted-2026-11` (the version submitted), `revision-1` (the revised version) and `revision-2` (adds
+the docking arms' code in `docking/`).
 
 ## Repository layout
 
@@ -218,6 +223,7 @@ outputs/         everything a run writes (NOT committed, except sensitivity/ (th
                  summary/ for the audit)
 ODD/             ODD protocol of the model (ODD.md, ODD.pdf)
 reproducibility/ results-to-files mapping of the article, revision runs and their scripts (Reproducing the paper)
+docking/         code of the two docking arms (re-implementations by two AI agents; docking/README.md)
 CODE_SHA256SUMS  SHA-256 of every file of code/ (`cd code && sha256sum -c ../CODE_SHA256SUMS`)
 ```
 
