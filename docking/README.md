@@ -21,7 +21,7 @@ The final comparison set (Appendix S3, table "Code version and regression status
 | `arm1_claude/v_3e83ddc` | 3e83ddc | 383b8c83ff65 | 68a09fa8c93f | final set: 28 engine-A cells |
 | `arm1_claude/v_1616078` | 1616078 | 20f85deaec2b | 68a09fa8c93f | final set: engine-A cell R019 (maintenance on); the tree compared in Appendix S3, "The three codes" |
 | (all three arm-1 trees) | | | 68a09fa8c93f | final set: 12 engine-B cells (`model_b/` is byte-identical in the three trees) |
-| `arm2_glm/v_e378e956` | e378e956 | engine A identical to commit 563174b9 | head of the engine-B fix branch | final set: 48 engine-A cells (563174b9) and 12 engine-B cells (code after the engine-B and dispatch fixes) |
+| `arm2_glm/v_e378e956` | e378e956 | engine A identical to commit 563174b9 | head of the engine-B fix branch | final set: 48 engine-A cells (563174b9) and 12 engine-B cells (run commit af0fc4d8; code byte-identical to e378e956, confirmed by the arm's own run record and commit timestamps) |
 
 The code_version values are those of the **original** trees, as cited in the article. Arm 1 computes them with
 `code_version()` in `model/params.py` and `model_b/params.py`: the first 12 hex digits of a SHA-256 over the sorted
@@ -44,6 +44,11 @@ How the trees were identified:
   (and report tables, not shipped) changed, so engine A is identical at both. Checked against the code snapshot
   archived with arm 2's sample run on 563174b9: every file except those three is byte-identical. Arm 2 records the git
   commit, not a source hash, as its code version.
+  The 12 engine-B cells ran on commit af0fc4d8 (af0fc4d828a3c48d392832268c7b22366427fb49, "fix(engine-b): continuous
+  dispatch day-booking"); its code (`src/`, `tests/`, `config/`) is byte-identical to e378e956 (only report tables,
+  not shipped, differ). This is confirmed by the arm's own run record (its manifest of the 12 runs, committed in
+  e378e956, gives code version af0fc4d8 on every row, matching the 12 run signatures) and by the commit timestamps,
+  which bracket the outputs.
 
 ## Provenance
 

@@ -40,7 +40,7 @@ tree does not match `ORIGINAL_SHA256SUMS`. All four trees pass.
 | `arm1_claude/v_1616078` | A (`model/`) | 20f85deaec2b | d72c97fac697 |
 | `arm1_claude/v_3e83ddc` | A (`model/`) | 383b8c83ff65 | 7708844d5d73 |
 | all three arm-1 trees | B (`model_b/`, identical in the three) | 68a09fa8c93f | 78d1ba53c1aa |
-| `arm2_glm/v_e378e956` | A and B | (arm 2 records its git commit, 563174b9 for engine A; no source hash) | - |
+| `arm2_glm/v_e378e956` | A and B | (arm 2 records its git commit, 563174b9 for engine A; engine B: run commit af0fc4d8, code byte-identical to e378e956; no source hash) | - |
 
 - Declared changes outside the engines (CODE-CHANGED / STRINGS-ONLY), all in run scripts, tools, tests or
   configuration metadata:
