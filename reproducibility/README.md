@@ -15,9 +15,11 @@ on acceptance.
 | Post-processing of the revision runs | `reproducibility/revision/*.py` | SHA-256 in `reproducibility/SHA256SUMS` |
 | Docking package (final specification, addenda, instruction log) | not in this repository (see below) | `reproducibility/docking_package_SHA256SUMS` |
 | Code of the two docking arms (the re-implementations) | `docking/` (from `revision-2`) | code versions of the original trees and SHA-256 of their files in `docking/ORIGINAL_SHA256SUMS`; cleaning check in `docking/VERIFICATION.md`; `docking/SHA256SUMS` |
+| Tower-count sensitivity (imputed tower counts) | `reproducibility/revision/towercount/` (from `revision-3`) | run with `code/` (unchanged) and the configurations there; SHA-256 in `reproducibility/SHA256SUMS` |
 
-Release tags: `submitted-2026-11` (commit `440e66d`, the version submitted), `revision-1` (the revised version) and
-`revision-2` (this version: adds the docking arms' code in `docking/`; model code and configurations unchanged).
+Release tags: `submitted-2026-11` (commit `440e66d`, the version submitted), `revision-1` (the revised version),
+`revision-2` (adds the docking arms' code in `docking/`) and `revision-3` (this version: adds the tower-count
+sensitivity runs in `revision/towercount/`; model code and the configurations of the reported runs unchanged).
 
 ## The final specification and the docking package
 
@@ -103,7 +105,19 @@ Post-processing (pandas; no model run). `OUT` is the folder holding the reported
 | `c_analyse.py OUT RUN <scenario>=<label> ...` | seeds 1-100 (reported) and rows `rev_*_x` | runs within the 500-year window by season length for seeds 1-100, 101-300 and 1-300, with Wilson intervals |
 | `extra_seed_categories.py c_analyse_output.txt` | the saved output of `c_analyse.py` | lists the cells whose category changes between seeds 1-100 and 1-300 |
 
+## Tower-count sensitivity
+
+`revision/towercount/` (see its `README.md`) tests the tower counts assumed where the record gives none (`TWR_FILL = 1`
+in the sites shapefile): the assumed minima (A), one more tower at each such site (B), and counts drawn from the
+recorded counts of sites of the same type (C), for the engine-A rows of the article's main table, plus MR_P10 with the
+population ceiling off. Only the prepared input tables change (`make_towercount_tables.py`); variant A reproduces the
+reported runs file by file. The runs are in `revision/towercount/queue_towercount.tsv`, run with
+`revision/towercount/run_towercount.sh` (which calls `code/run_queue.sh`).
+
 `reproducibility/SHA256SUMS` gives the SHA-256 of every file in this folder except itself
 (`cd reproducibility && sha256sum -c SHA256SUMS`). The scripts are the ones used for the article; only their
 docstrings, the folder labels of the revision runs (`rev_` prefix) and one input path (now a command-line argument in
 `extra_seed_categories.py`) were changed for publication.
+The tower-count scripts are the ones used for the runs; only their docstrings, the folder labels of the runs (`tc_`
+prefix) and their input paths (now command-line arguments) were changed for publication, and `run_towercount.sh`
+replaces the host's run harness with `code/run_queue.sh`.

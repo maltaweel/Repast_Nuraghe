@@ -197,8 +197,10 @@ The code of the two docking arms (the independent re-implementations of the mode
 two AI agents; Appendix S3) is in [`docking/`](docking/README.md), with the tree behind every arm value reported. It
 is cleaned of names, host paths and infrastructure comments, with an AST-identity check against the original trees
 (`docking/VERIFICATION.md`); the original trees and their code versions are archived with the data package.
-Release tags: `submitted-2026-11` (the version submitted), `revision-1` (the revised version) and `revision-2` (adds
-the docking arms' code in `docking/`).
+The tower-count sensitivity runs (tower counts where the record gives none) are in
+`reproducibility/revision/towercount/`, with their configurations, input-table builder, queue and scripts.
+Release tags: `submitted-2026-11` (the version submitted), `revision-1` (the revised version), `revision-2` (adds
+the docking arms' code in `docking/`) and `revision-3` (adds the tower-count sensitivity runs).
 
 ## Repository layout
 

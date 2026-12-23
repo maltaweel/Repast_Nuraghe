@@ -1,0 +1,19 @@
+prio	label	kind	est_s	ranks	config	args
+0	tc_A_p10	alliance	258	8	@RUN_DIR@/configs/config_full_audited_tcA.yaml	--alliance MOST_REALISTIC_P10 --fresh --parts-dir @RUN_DIR@/outputs/tc_A_p10/parts --out @RUN_DIR@/outputs/tc_A_p10/scenarios_alliance
+0	tc_B_p10	alliance	393	8	@RUN_DIR@/configs/config_full_audited_tcB.yaml	--alliance MOST_REALISTIC_P10 --fresh --parts-dir @RUN_DIR@/outputs/tc_B_p10/parts --out @RUN_DIR@/outputs/tc_B_p10/scenarios_alliance
+0	tc_C_p10	alliance	320	8	@RUN_DIR@/configs/config_full_audited_tcC.yaml	--alliance MOST_REALISTIC_P10 --fresh --parts-dir @RUN_DIR@/outputs/tc_C_p10/parts --out @RUN_DIR@/outputs/tc_C_p10/scenarios_alliance
+0	tc_A_p20	alliance	337	8	@RUN_DIR@/configs/config_full_audited_tcA.yaml	--alliance MOST_REALISTIC_P20 --fresh --parts-dir @RUN_DIR@/outputs/tc_A_p20/parts --out @RUN_DIR@/outputs/tc_A_p20/scenarios_alliance
+0	tc_B_p20	alliance	523	8	@RUN_DIR@/configs/config_full_audited_tcB.yaml	--alliance MOST_REALISTIC_P20 --fresh --parts-dir @RUN_DIR@/outputs/tc_B_p20/parts --out @RUN_DIR@/outputs/tc_B_p20/scenarios_alliance
+0	tc_C_p20	alliance	407	8	@RUN_DIR@/configs/config_full_audited_tcC.yaml	--alliance MOST_REALISTIC_P20 --fresh --parts-dir @RUN_DIR@/outputs/tc_C_p20/parts --out @RUN_DIR@/outputs/tc_C_p20/scenarios_alliance
+0	tc_A_alone	alliance	132	8	@RUN_DIR@/configs/config_full_audited_tcA.yaml	--alliance MOST_REALISTIC_alone_P10 --fresh --parts-dir @RUN_DIR@/outputs/tc_A_alone/parts --out @RUN_DIR@/outputs/tc_A_alone/scenarios_alliance
+0	tc_B_alone	alliance	174	8	@RUN_DIR@/configs/config_full_audited_tcB.yaml	--alliance MOST_REALISTIC_alone_P10 --fresh --parts-dir @RUN_DIR@/outputs/tc_B_alone/parts --out @RUN_DIR@/outputs/tc_B_alone/scenarios_alliance
+0	tc_C_alone	alliance	164	8	@RUN_DIR@/configs/config_full_audited_tcC.yaml	--alliance MOST_REALISTIC_alone_P10 --fresh --parts-dir @RUN_DIR@/outputs/tc_C_alone/parts --out @RUN_DIR@/outputs/tc_C_alone/scenarios_alliance
+0	tc_A_handover	alliance	239	8	@RUN_DIR@/configs/config_full_audited_tcA.yaml	--alliance MOST_REALISTIC_handover_P10 --fresh --parts-dir @RUN_DIR@/outputs/tc_A_handover/parts --out @RUN_DIR@/outputs/tc_A_handover/scenarios_alliance
+0	tc_B_handover	alliance	358	8	@RUN_DIR@/configs/config_full_audited_tcB.yaml	--alliance MOST_REALISTIC_handover_P10 --fresh --parts-dir @RUN_DIR@/outputs/tc_B_handover/parts --out @RUN_DIR@/outputs/tc_B_handover/scenarios_alliance
+0	tc_C_handover	alliance	286	8	@RUN_DIR@/configs/config_full_audited_tcC.yaml	--alliance MOST_REALISTIC_handover_P10 --fresh --parts-dir @RUN_DIR@/outputs/tc_C_handover/parts --out @RUN_DIR@/outputs/tc_C_handover/scenarios_alliance
+0	tc_A_p100	alliance	978	8	@RUN_DIR@/configs/config_full_audited_tcA.yaml	--alliance MOST_REALISTIC_P100 --fresh --parts-dir @RUN_DIR@/outputs/tc_A_p100/parts --out @RUN_DIR@/outputs/tc_A_p100/scenarios_alliance
+0	tc_B_p100	alliance	1753	8	@RUN_DIR@/configs/config_full_audited_tcB.yaml	--alliance MOST_REALISTIC_P100 --fresh --parts-dir @RUN_DIR@/outputs/tc_B_p100/parts --out @RUN_DIR@/outputs/tc_B_p100/scenarios_alliance
+0	tc_C_p100	alliance	1194	8	@RUN_DIR@/configs/config_full_audited_tcC.yaml	--alliance MOST_REALISTIC_P100 --fresh --parts-dir @RUN_DIR@/outputs/tc_C_p100/parts --out @RUN_DIR@/outputs/tc_C_p100/scenarios_alliance
+0	tc_A_nc8	alliance	32	8	@RUN_DIR@/configs/config_full_audited_tcA.yaml	--alliance MOST_REALISTIC_noceil_P10 --seeds 1-8 --fresh --parts-dir @RUN_DIR@/outputs/tc_A_nc8/parts --out @RUN_DIR@/outputs/tc_A_nc8/scenarios_alliance
+0	tc_B_nc	alliance	335	8	@RUN_DIR@/configs/config_full_audited_tcB.yaml	--alliance MOST_REALISTIC_noceil_P10 --fresh --parts-dir @RUN_DIR@/outputs/tc_B_nc/parts --out @RUN_DIR@/outputs/tc_B_nc/scenarios_alliance
+0	tc_C_nc	alliance	275	8	@RUN_DIR@/configs/config_full_audited_tcC.yaml	--alliance MOST_REALISTIC_noceil_P10 --fresh --parts-dir @RUN_DIR@/outputs/tc_C_nc/parts --out @RUN_DIR@/outputs/tc_C_nc/scenarios_alliance
