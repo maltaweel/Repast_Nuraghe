@@ -1,7 +1,5 @@
 # Nuraghe construction: an agentic agent-based model
 
-**Demo video:** [watch the MP4](images/demo_clean.mp4) (no sound): the help network forming across the island, a zoom to one site, the construction of its nuraghe and a flyover of the finished monument (3D model: Nurnet). More in [Example outputs](#example-outputs).
-
 **Video (English, with sound):** [Nurnet-UCL Agentic-ABM Study](https://www.youtube.com/watch?v=D5fq8xIu878), a short film by Lucio Pascarelli (Nurnet) on the collaboration between UCL and Nurnet and on what the simulation does.
 
 **Background.** This model is an implementation of the agentic agent-based modelling framework proposed by Altaweel and Forte (2026).
@@ -84,10 +82,6 @@ Examples of what the model produces, from the headline scenario. Site data: Nurn
 <img src="images/nuraghe_3d.png" alt="Rendered aerial view of a four-lobed nuraghe with its village of round huts">
 
 Illustrative 3D reconstruction of a four-lobed nuraghe (3D model: Nurnet); construction pace from the model.
-
-[<img src="images/demo_video_thumb.png" alt="Still from the demo video: the four-lobed nuraghe under construction" width="640">](images/demo_clean.mp4)
-
-**Demo video** ([MP4](images/demo_clean.mp4), no sound): the help network forming across the island, a zoom to one site, the construction of its nuraghe and a flyover of the finished monument.
 
 ## Workflow
 
