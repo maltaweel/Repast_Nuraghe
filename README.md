@@ -2,6 +2,8 @@
 
 **Demo video:** [watch the MP4](images/demo_clean.mp4) (no sound): the help network forming across the island, a zoom to one site, the construction of its nuraghe and a flyover of the finished monument (3D model: Nurnet). More in [Example outputs](#example-outputs).
 
+**Video (English, with sound):** [Nurnet-UCL Agentic-ABM Study](https://www.youtube.com/watch?v=D5fq8xIu878), a short film by Lucio Pascarelli (Nurnet) on the collaboration between UCL and Nurnet and on what the simulation does.
+
 **Background.** This model is an implementation of the agentic agent-based modelling framework proposed by Altaweel and Forte (2026).
 
 Reference: Altaweel, M. and Forte, M. (2026). Archeological theory and AI: the potential past through agentic systems. AI & Society. https://doi.org/10.1007/s00146-026-03287-0
